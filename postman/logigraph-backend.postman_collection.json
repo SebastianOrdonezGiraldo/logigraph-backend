@@ -1,0 +1,349 @@
+{
+  "info": {
+    "_postman_id": "4c1adf84-0a3c-4d88-8f30-6f7f1fae4ea0",
+    "name": "LogiGraph Backend API",
+    "description": "Coleccion para probar endpoints REST de LogiGraph backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Nodos",
+      "item": [
+        {
+          "name": "Crear nodo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Punto Demo\",\n  \"tipo\": \"TIENDA\",\n  \"direccion\": \"Calle 123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/nodos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nodos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar nodos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nodos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nodos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener nodo por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nodos/{{nodoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nodos",
+                "{{nodoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar nodo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/nodos/{{nodoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "nodos",
+                "{{nodoId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Conexiones",
+      "item": [
+        {
+          "name": "Crear conexion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origenId\": {{nodoOrigenId}},\n  \"destinoId\": {{nodoDestinoId}},\n  \"distancia\": 10,\n  \"tiempo\": 20,\n  \"costo\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/conexiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "conexiones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar conexiones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/conexiones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "conexiones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener conexion por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/conexiones/{{conexionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "conexiones",
+                "{{conexionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar conexion",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/conexiones/{{conexionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "conexiones",
+                "{{conexionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Grafo",
+      "item": [
+        {
+          "name": "Obtener vecinos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grafo/vecinos/{{nodoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grafo",
+                "vecinos",
+                "{{nodoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Existe ruta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grafo/existe-ruta?origenId={{nodoOrigenId}}&destinoId={{nodoDestinoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grafo",
+                "existe-ruta"
+              ],
+              "query": [
+                {
+                  "key": "origenId",
+                  "value": "{{nodoOrigenId}}"
+                },
+                {
+                  "key": "destinoId",
+                  "value": "{{nodoDestinoId}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BFS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grafo/bfs/{{nodoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grafo",
+                "bfs",
+                "{{nodoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DFS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grafo/dfs/{{nodoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grafo",
+                "dfs",
+                "{{nodoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ruta corta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/grafo/ruta-corta?origenId={{nodoOrigenId}}&destinoId={{nodoDestinoId}}&criterio={{criterio}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "grafo",
+                "ruta-corta"
+              ],
+              "query": [
+                {
+                  "key": "origenId",
+                  "value": "{{nodoOrigenId}}"
+                },
+                {
+                  "key": "destinoId",
+                  "value": "{{nodoDestinoId}}"
+                },
+                {
+                  "key": "criterio",
+                  "value": "{{criterio}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "nodoId",
+      "value": "1"
+    },
+    {
+      "key": "nodoOrigenId",
+      "value": "1"
+    },
+    {
+      "key": "nodoDestinoId",
+      "value": "2"
+    },
+    {
+      "key": "conexionId",
+      "value": "1"
+    },
+    {
+      "key": "criterio",
+      "value": "DISTANCIA"
+    }
+  ]
+}
